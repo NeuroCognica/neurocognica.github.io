@@ -1,0 +1,6 @@
+# Belt and braces. Even if the assets directory is ever pointed back at the
+# repo root, these must never be published.
+.git
+.git/**
+.wrangler
+.wrangler/**

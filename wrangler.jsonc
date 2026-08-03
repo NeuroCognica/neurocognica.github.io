@@ -1,0 +1,13 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "neurocognica-github-io",
+  "compatibility_date": "2026-08-03",
+  "observability": { "enabled": true },
+
+  // Serve ONLY ./public. The first deploy used "." (the repo root), which
+  // uploaded .git/ as public web assets - /.git/config, /.git/HEAD and the
+  // commit objects were all returning 200 to anyone who asked. An exposed
+  // .git is the first thing an automated scanner probes for. Keeping the
+  // site in its own directory makes that impossible to repeat by accident.
+  "assets": { "directory": "./public" }
+}
