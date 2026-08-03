@@ -4,6 +4,18 @@
   "compatibility_date": "2026-08-03",
   "observability": { "enabled": true },
 
+  // Custom domains declared HERE rather than clicked in the dashboard: this is
+  // version-controlled, survives a UI redesign, and re-applies on every deploy.
+  // Wrangler creates the hostname AND its DNS record.
+  //
+  // PREREQUISITE: the apex DNS record currently pointing neurocognica.com at the
+  // `sentinel_final` tunnel must be deleted first, or this conflicts and the
+  // deploy fails. That tunnel is not running and is what serves the HTTP 530.
+  "routes": [
+    { "pattern": "neurocognica.com", "custom_domain": true },
+    { "pattern": "www.neurocognica.com", "custom_domain": true }
+  ],
+
   // Serve ONLY ./public. The first deploy used "." (the repo root), which
   // uploaded .git/ as public web assets - /.git/config, /.git/HEAD and the
   // commit objects were all returning 200 to anyone who asked. An exposed
